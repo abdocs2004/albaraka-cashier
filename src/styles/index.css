@@ -1,0 +1,33 @@
+@import '@fontsource/cairo/arabic-400.css';
+@import '@fontsource/cairo/arabic-600.css';
+@import '@fontsource/cairo/arabic-700.css';
+@import '@fontsource/cairo/latin-400.css';
+@import '@fontsource/cairo/latin-700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens (RGB triplets) - change these to re-theme the whole app. */
+:root {
+  --brand-50: 253 247 236;
+  --brand-100: 248 232 203;
+  --brand-500: 217 119 6;
+  --brand-600: 180 83 9;
+  --brand-700: 146 64 14;
+  --brand-900: 67 40 24;
+  --cream: 251 243 228;
+  --ink: 54 34 22;
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-cream font-sans text-ink antialiased; }
+:focus-visible { outline: 3px solid rgb(var(--brand-500)); outline-offset: 2px; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-bold transition disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+  .btn-ghost { @apply btn border border-brand-100 bg-white text-ink hover:bg-brand-50; }
+  .field { @apply w-full rounded-xl border border-brand-100 bg-white px-4 py-3 text-base outline-none focus:border-brand-500; }
+  .card { @apply rounded-2xl border border-brand-100 bg-white p-5 shadow-sm; }
+}

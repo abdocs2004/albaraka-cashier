@@ -1,0 +1,29 @@
+appId: com.albaraka.pos
+productName: AlBarakaPOS
+copyright: Al Baraka Bakery
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/renderer/**
+  - dist-electron/main/**
+  - dist-electron/preload/**
+  - package.json
+  - "!**/*.map"
+asarUnpack:
+  - node_modules/better-sqlite3/**
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.ico  # add a 256x256 .ico here; electron-builder uses its default icon until then
+  artifactName: AlBarakaPOS-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: مخبز البركة POS
+  deleteAppDataOnUninstall: false   # never delete the shop's database when uninstalling
+  language: "1025"                  # Arabic (Saudi Arabia) installer language

@@ -1,0 +1,15 @@
+import Database from '../../node_modules/better-sqlite3/lib/index.js';
+import { connect } from './lib.mjs';
+const q = (sql) => { const d = new Database('/tmp/abdata3/database/albaraka.db', { readonly: true }); try { return d.prepare(sql).get(); } finally { d.close(); } };
+const c = await connect(); await c.waitFor('!!window.api', 'api');
+console.log('sales after restore:', q('SELECT COUNT(*) c FROM sales').c, '(was 874 before restore; 873 at backup time)');
+console.log('shop name:', q("SELECT value v FROM settings WHERE key='shop_name'").v);
+console.log('restore audit entries:', q("SELECT COUNT(*) c FROM audit_logs WHERE action='BACKUP_RESTORED'").c);
+console.log('session cleared:', (await c.ev(`window.api.invoke('auth:me')`)).data === null);
+const pid = q("SELECT id FROM products WHERE name='شاي'").id;
+console.log('cashier login:', (await c.ev(`window.api.invoke('auth:login',{username:'cashier',password:'Cashier@123'})`)).ok);
+console.log('sale after restore:', (await c.ev(`window.api.invoke('sales:create',{items:[{productId:${pid},quantityMilli:1000}],payments:[{method:'CASH',amount:2280}]})`)).ok);
+await c.ev(`window.api.invoke('auth:logout')`);
+await c.ev(`window.api.invoke('auth:login',{username:'admin',password:'Admin@123'})`);
+console.log('backup kinds:', (await c.ev(`window.api.invoke('backup:list')`)).data.map((b) => b.kind).join(','));
+process.exit(0);
